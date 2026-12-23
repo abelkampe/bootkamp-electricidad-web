@@ -1,0 +1,105 @@
+body { min-height: 100%; background: radial-gradient(ellipse at 50% 0, #0d2a5e, var(--navy-deep) 60%) fixed; }
+.cab { display: flex; gap: 12px; align-items: flex-start; max-width: 860px; margin: 0 auto; padding: calc(14px + var(--arriba)) 16px 6px; }
+.atras { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.1); margin-top: 4px; }
+.sobre { margin: 0 0 2px; font: 600 12px/1 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+.cab h1 { margin: 0; font: 800 clamp(28px, 7vw, 44px)/1 'Manrope', sans-serif; letter-spacing: -.03em; }
+.remate { margin: 2px 0 0; font: italic 400 clamp(22px, 5.5vw, 32px)/1.1 'Instrument Serif', serif; color: var(--yellow); }
+main { max-width: 860px; margin: 0 auto; padding: 8px 16px calc(40px + var(--abajo)); display: grid; gap: 16px; }
+.escena-caja, .ficha, .bloque { border-radius: 22px; background: linear-gradient(160deg, rgba(10,34,77,.85), rgba(6,14,40,.9)); border: 1px solid rgba(255,255,255,.12); padding: 16px; }
+.escena-caja { position: relative; }
+.duo { display: grid; gap: 16px; }
+.ficha { display: flex; flex-direction: column; } .ficha .nav { margin-top: auto; }
+@media (min-width: 780px) { .duo { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; } }
+@media (max-width: 779px) { .ficha { min-height: 330px; } }
+.modo { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.08); width: max-content; max-width: 100%; margin: 0 auto 12px; }
+.modo button { border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; background: transparent; color: var(--muted); font: 800 14px/1 'Manrope', sans-serif; }
+.modo button.activo { background: var(--yellow); color: var(--navy-deep); }
+.estado { position: absolute; right: 26px; top: 76px; z-index: 2; padding: 7px 12px; border-radius: 999px; font: 800 12px/1 'Manrope', sans-serif; background: var(--coral); color: #fff; transition: background .3s; }
+.estado.sin { background: var(--green); color: #06230e; }
+#escena { display: block; width: 100%; height: auto; border-radius: 18px; }
+#escena .mini { font: 800 7px 'Manrope', sans-serif; letter-spacing: .08em; fill: #1c2233; }
+#escena .r2, #escena .r3, #escena .r4, #escena .r5 { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.7); transition: opacity .35s, transform .45s cubic-bezier(.2,1.5,.4,1); }
+#escena.n2 .r2, #escena.n3 .r2, #escena.n4 .r2, #escena.n5 .r2, #escena.n3 .r3, #escena.n4 .r4, #escena.n5 .r5 { opacity: 1; transform: none; }
+#escena .maneta { transition: transform .25s; }
+#escena.n1 .maneta.corte, #escena.n2 .maneta.corte, #escena.n3 .maneta.corte, #escena.n4 .maneta.corte, #escena.n5 .maneta.corte { transform: translateY(16px); }
+.pasos { display: flex; gap: 8px; justify-content: center; list-style: none; margin: 14px 0 0; padding: 0; }
+.pasos button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #fff; font: 800 18px/1 'Manrope', sans-serif; cursor: pointer; transition: transform .15s, background .2s; }
+.pasos button.hecho { background: var(--teal); border-color: var(--teal); color: var(--navy-deep); }
+.pasos button.actual { background: var(--yellow); border-color: var(--yellow); color: var(--navy-deep); transform: scale(1.15); }
+.ficha .num { margin: 0 0 4px; font: 600 12px/1 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+.ficha h2, .bloque h2 { margin: 0 0 8px; font: 800 24px/1.1 'Manrope', sans-serif; letter-spacing: -.02em; }
+.ficha p, .bloque p { margin: 0 0 10px; font-size: 16px; line-height: 1.45; color: #dfe6f5; }
+.ficha dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 6px 0 12px; }
+.ficha dl div { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.07); }
+.ficha dt { font: 800 12px/1 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 5px; }
+.ficha dd { margin: 0; font-size: 15px; line-height: 1.4; }
+.nav { display: flex; gap: 10px; }
+.nav .boton { margin: 0; }
+.pmp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; counter-reset: p; }
+.pmp li { counter-increment: p; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 4px; position: relative; animation: pulso 4.5s infinite; }
+.pmp li:nth-child(2) { animation-delay: 1.5s; } .pmp li:nth-child(3) { animation-delay: 3s; }
+.pmp b { font: 800 18px/1 'Manrope', sans-serif; } .pmp span { font-size: 13px; line-height: 1.3; color: var(--muted); }
+@keyframes pulso { 0%, 28%, 100% { background: rgba(255,255,255,.07); } 8%, 20% { background: rgba(237,205,69,.28); } }
+.aviso { padding: 12px 14px; border-radius: 14px; background: rgba(231,86,109,.16); border: 1px solid rgba(231,86,109,.5); margin: 0 !important; }
+.preg { margin-bottom: 14px; } .preg p { font-weight: 600; color: #fff; margin-bottom: 8px; }
+.preg .resp { display: grid; gap: 6px; }
+.preg button { text-align: left; padding: 11px 14px; border-radius: 12px; border: 2px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); color: #fff; font: 500 15px/1.3 'Instrument Sans', sans-serif; cursor: pointer; }
+.preg button.bien { background: rgba(92,199,172,.25); border-color: var(--teal); } .preg button.mal { background: rgba(231,86,109,.25); border-color: var(--coral); animation: no .35s; }
+.preg .porque { font-size: 14px; color: #bdf0df; margin: 8px 0 0; }
+.fuente { font-size: 12px; color: var(--muted); margin: 0; text-align: center; }
+.imprimir { max-width: 300px; margin: 0 auto; }
+@media (max-width: 520px) { .pmp { grid-template-columns: 1fr; } .estado { top: 70px; right: 22px; } }
+@media print {
+  body { background: #fff; color: #111; } .atras, .modo, .pasos, .nav, .imprimir, #test, .bloque:has(#test), .estado { display: none !important; }
+  .escena-caja, .ficha, .bloque { background: #fff; border-color: #ccc; break-inside: avoid; } .ficha p, .bloque p, .ficha dd { color: #111; } .cab h1, .ficha h2, .bloque h2 { color: #111; }
+  .remate, .sobre, .ficha .num, .ficha dt { color: #555; } .pmp li, .ficha dl div { background: #f1f1f1; animation: none; } .pmp span { color: #444; } #escena { max-width: 420px; margin: 0 auto; }
+  .solo-impresion { display: block !important; }
+}
+.solo-impresion { display: none; }
+
+/* ---------- Una pantalla cada vez ---------- */
+.cab { padding-bottom: 2px; }
+.pestanas { display: flex; gap: 6px; max-width: 860px; margin: 8px auto 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.pestanas::-webkit-scrollbar { display: none; }
+.pestanas button { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: var(--muted); font: 800 13px/1 'Manrope', sans-serif; cursor: pointer; white-space: nowrap; }
+.pestanas button i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); font-size: 11px; }
+.pestanas button.activa { background: var(--yellow); border-color: var(--yellow); color: var(--navy-deep); }
+.pestanas button.activa i { background: rgba(6,14,40,.18); }
+main { padding-top: 12px; gap: 12px; }
+.pantalla .bloque .num, .bloque .num { margin: 0 0 4px; font: 600 12px/1 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+.estado { top: 26px; right: 26px; }
+.bloque .nav { margin-top: 14px; }
+#test h2 { font-size: 22px; line-height: 1.2; margin-bottom: 14px; }
+#test .resp { display: grid; gap: 8px; }
+#test .resp button { text-align: left; padding: 14px 16px; border-radius: 14px; border: 2px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); color: #fff; font: 500 16px/1.3 'Instrument Sans', sans-serif; cursor: pointer; }
+#test .resp button.bien { background: rgba(92,199,172,.25); border-color: var(--teal); } #test .resp button.mal { background: rgba(231,86,109,.25); border-color: var(--coral); animation: no .35s; }
+#test .porque { font-size: 15px; color: #bdf0df; margin: 12px 0 0; }
+#test .imprimir { margin-top: 10px; max-width: none; }
+a.boton { display: grid; place-items: center; text-align: center; }
+@media (max-width: 779px) {
+  .cab h1 { font-size: 26px; } .cab .remate { font-size: 20px; }
+  .pestanas button { padding: 8px 10px; font-size: 12px; }
+  .escena-caja, .ficha, .bloque { padding: 12px; } .pasos { margin-top: 8px; } .pasos button { width: 40px; height: 40px; }
+  .ficha { min-height: 0; } .ficha h2, .bloque h2 { font-size: 21px; } .ficha p, .bloque p { font-size: 15px; margin-bottom: 8px; } .ficha dl { margin: 4px 0 10px; gap: 8px; } .ficha dl div { padding: 10px; } .ficha dd { font-size: 14px; }
+  .estado { top: 20px; right: 20px; }
+}
+@media print { .pestanas { display: none !important; } .pantalla[hidden] { display: block !important; } .pantalla .nav { display: none !important; } }
+
+/* La fuente solo al imprimir; en pantalla quitaría sitio. Rótulos cortos de las pestañas en el móvil. */
+.fuente { display: none; }
+.pestanas button b { display: none; font-weight: 800; }
+@media (max-width: 779px) {
+  .pestanas { gap: 5px; padding: 0 12px; } .pestanas button { flex: 1 1 0; padding: 8px 6px; gap: 5px; } .pestanas button span { display: none; } .pestanas button b { display: inline; }
+  .cab { padding-top: calc(8px + var(--arriba)); } .cab h1 { font-size: 23px; } .cab .remate { font-size: 17px; } .cab .sobre { font-size: 11px; }
+  main { padding: 10px 12px calc(14px + var(--abajo)); } .duo { gap: 10px; }
+  #escena { max-height: 27vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .pasos button { width: 36px; height: 36px; font-size: 16px; }
+  .ficha .boton, .bloque .boton { min-height: 48px; padding: 12px; margin-top: 0; }
+}
+@media print { .fuente { display: block; } }
+
+/* Los botones de avanzar, pegados abajo de su caja (que tiene el alto del paso más largo) */
+#test { display: flex; flex-direction: column; } #test .nav { margin-top: auto; padding-top: 14px; } #test .nav:has([hidden]:only-child) { visibility: hidden; }
+#test #sigPreg[hidden] { display: block !important; visibility: hidden; }
+.nav .boton { white-space: nowrap; height: 54px; min-height: 0; padding-top: 0; padding-bottom: 0; }
+@media (max-width: 779px) { .nav .boton { height: 48px; } }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060e28">
+  <title>Bootkamp de Electricidad · Minijuegos · Kämpe</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="comun/base.css?v=f393f37-2612232033">
+  <style>
+    body { min-height: 100%; background: radial-gradient(ellipse at 50% 0, #0d2a5e, var(--navy-deep) 55%) fixed; }
+    main { max-width: 980px; margin: 0 auto; padding: calc(28px + var(--arriba)) 16px calc(48px + var(--abajo)); }
+    .sobre { margin: 0 0 6px; font: 600 12px/1 'Manrope', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); }
+    h1 { margin: 0; font: 800 clamp(34px, 8vw, 56px)/1 'Manrope', sans-serif; letter-spacing: -.03em; }
+    .remate { margin: 4px 0 26px; font: italic 400 clamp(24px, 6vw, 36px)/1.1 'Instrument Serif', serif; color: var(--yellow); }
+    h2 { margin: 26px 0 4px; font: 800 22px/1.2 'Manrope', sans-serif; letter-spacing: -.02em; }
+    h2 small { display: block; font: 600 12px/1.4 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 12px; }
+    .juego-tarjeta { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; text-decoration: none; color: #fff; background: linear-gradient(160deg, rgba(10,34,77,.9), rgba(6,14,40,.95)); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 16px 36px rgba(0,0,0,.35); transition: transform .2s, border-color .2s; }
+    .juego-tarjeta:hover { transform: translateY(-3px); border-color: var(--yellow); }
+    .juego-tarjeta img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #0a224d; }
+    .juego-tarjeta div { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .juego-tarjeta .tipo { font: 600 11px/1 'Manrope', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+    .juego-tarjeta b { font: 800 19px/1.15 'Manrope', sans-serif; letter-spacing: -.02em; }
+    .juego-tarjeta p { margin: 0; font-size: 14px; line-height: 1.4; color: #cfd8ea; flex: 1; }
+    .est { display: flex; gap: 3px; margin-top: 4px; } .est svg { width: 18px; height: 18px; fill: rgba(255,255,255,.16); } .est svg.g { fill: var(--yellow); }
+    .pronto { margin-top: 12px; padding: 18px; border-radius: 18px; border: 1px dashed rgba(255,255,255,.25); color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="sobre">Bootkamp de Electricidad · Semana 1</p>
+    <h1>Practica jugando</h1>
+    <p class="remate">lo que has visto en la lección</p>
+
+    <h2><small>Día 1 · Lección 1 · etiqueta verde</small>Seguridad: las cinco reglas de oro</h2>
+    <div class="rejilla">
+      <a class="juego-tarjeta" href="dia01/l1/homekit/"><img src="assets/miniaturas/homekit.jpg" alt=""><div><span class="tipo">Simulación 3D · para validar</span><b>Tu simulacro</b><p>Las cinco reglas de oro con tu HomeKit: brida, tarjeta, multímetro apagado y cinta. Después, la vuelta al revés, los límites del taller en casa y el test de seguridad.</p><span class="est" data-ids="d01l1-homekit-1 d01l1-homekit-2"></span></div></a>
+      <a class="juego-tarjeta" href="dia01/l1/cuadro/"><img src="assets/miniaturas/cuadro.jpg" alt=""><div><span class="tipo">Simulación 3D · 4 niveles</span><b>El cuadro sin sorpresas</b><p>Cambia el enchufe de la cocina aplicando las cinco reglas en orden. Después: «probar, medir, probar», el camino de vuelta y el test de seguridad.</p><span class="est" data-ids="d01l1-cuadro-1 d01l1-cuadro-2 d01l1-cuadro-3 d01l1-cuadro-4"></span></div></a>
+      <a class="juego-tarjeta" href="dia01/l1/etiquetas/"><img src="assets/miniaturas/etiquetas.jpg" alt=""><div><span class="tipo">Juego 3D · 2 partes</span><b>¿Verde, ámbar o roja?</b><p>Cada práctica a su bandeja según su etiqueta de riesgo, y el EPI de tu HomeKit.</p><span class="est" data-ids="d01l1-etiquetas"></span></div></a>
+      <a class="juego-tarjeta" href="dia01/l1/paso0/"><img src="assets/miniaturas/paso0.jpg" alt=""><div><span class="tipo">Juego 3D · 2 partes</span><b>Tu paso 0</b><p>Qué dices y enseñas a cámara antes de cada taller, y cómo se graba el vídeo del entregable.</p><span class="est" data-ids="d01l1-paso0"></span></div></a>
+      <a class="juego-tarjeta" href="dia01/l1/epi/"><img src="assets/miniaturas/epi.jpg" alt=""><div><span class="tipo">Exploración 3D</span><b>El marcado de tu EPI</b><p>Siete equipos de protección sobre el banco: toca el marcado de cada uno y mira de qué protege.</p><span class="est" data-ids="d01l1-epi"></span></div></a>
+      <a class="juego-tarjeta" href="dia01/l1/limites/"><img src="assets/miniaturas/limites.jpg" alt=""><div><span class="tipo">Maqueta 3D</span><b>¿Se toca o no se toca?</b><p>Los límites del taller en casa, el permiso de conexión y qué hacer ante la duda.</p><span class="est" data-ids="d01l1-limites"></span></div></a>
+      <a class="juego-tarjeta" href="dia01/l1/cinco-reglas/"><img src="assets/miniaturas/cinco-reglas.jpg" alt=""><div><span class="tipo">Infografía interactiva</span><b>Las cinco reglas, en una hoja</b><p>Cuatro pantallas: las cinco reglas, la vuelta al revés, «probar, medir, probar» y un test de tres preguntas.</p></div></a>
+    </div>
+
+    <h2><small>Día 1 · Lección 2 · etiqueta ámbar</small>Puesto, orden y herramientas manuales</h2>
+    <div class="rejilla">
+      <a class="juego-tarjeta" href="dia01/l2/almacen/"><img src="assets/miniaturas/almacen.jpg" alt=""><div><span class="tipo">Juego 3D · para validar</span><b>El almacén</b><p>Arrastra cada cosa a su zona, elige la herramienta de cada tarea y cierra la jornada con la mesa vacía. Después, el test de 8 preguntas.</p><span class="est" data-ids="d01l2-almacen-1 d01l2-almacen-2"></span></div></a>
+    </div>
+
+    <h2><small>Día 2 · Lección 3 · etiqueta ámbar</small>Herramientas eléctricas y uso seguro</h2>
+    <div class="rejilla">
+      <a class="juego-tarjeta" href="dia02/l3/taladro/"><img src="assets/miniaturas/taladro.jpg" alt=""><div><span class="tipo">Simulación 3D · para validar</span><b>El taladro</b><p>Sus partes, las cinco reglas de toda máquina, brocas y tacos, por qué en casa no, mirar detrás, cómo se sujeta y qué se hace al terminar. Después, el test de 10 preguntas.</p><span class="est" data-ids="d02l3-taladro-1 d02l3-taladro-2"></span></div></a>
+    </div>
+  </main>
+  <script>
+    // Estrellas guardadas en este dispositivo: la media de los niveles del juego.
+    const E = '<path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/>';
+    document.querySelectorAll(".est").forEach((el) => {
+      let n = 0; try { const v = el.dataset.ids.split(" ").map((id) => +localStorage.getItem("bke:" + id) || 0); n = Math.floor(v.reduce((a, b) => a + b, 0) / v.length); } catch {}
+      el.innerHTML = [0, 1, 2].map((i) => `<svg viewBox="0 0 24 24" class="${i < n ? "g" : ""}">${E}</svg>`).join("");
+    });
+  </script>
+</body>
+</html>
